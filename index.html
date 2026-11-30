@@ -510,10 +510,172 @@
 		border: 0;
 	}
 
+	/* Skip link for keyboard users */
+
+	.skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		z-index: 200;
+		background: var( --accent );
+		color: #1a1d23;
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: 0.85rem;
+		font-weight: 600;
+		padding: 8px 14px;
+		border-radius: 6px;
+	}
+
+	.skip-link:focus {
+		left: 16px;
+		top: 16px;
+	}
+
+	/* Visible focus for keyboard users */
+
+	.ct-input:focus-visible,
+	.ct-tab-btn:focus-visible {
+		outline: 2px solid var( --accent );
+		outline-offset: 2px;
+	}
+
+	/* Intro heading above stacked accordions */
+
+	.legend-head {
+		margin-top: 48px;
+		margin-bottom: 6px;
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var( --text-dim );
+		font-weight: 700;
+	}
+
+	.legend-head + .faq {
+		margin-top: 0;
+	}
+
+	.faq + .faq {
+		margin-top: 8px;
+	}
+
+	/* Accordion */
+
+	.faq {
+		background: var( --surface );
+		border: 1px solid var( --border );
+		border-radius: var( --radius );
+		padding: 0 20px;
+		margin-top: 24px;
+	}
+
+	.faq > summary {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 16px 0;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var( --text );
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.faq > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq > summary::before {
+		content: "";
+		width: 7px;
+		height: 7px;
+		border-right: 2px solid var( --accent );
+		border-bottom: 2px solid var( --accent );
+		transform: rotate( -45deg );
+		transition: transform 0.2s;
+		flex-shrink: 0;
+	}
+
+	.faq[open] > summary::before {
+		transform: rotate( 45deg );
+	}
+
+	.faq__body {
+		padding-bottom: 20px;
+		font-size: 0.85rem;
+		color: var( --text-dim );
+		line-height: 1.6;
+	}
+
+	.faq__body p {
+		margin: 0 0 10px;
+	}
+
+	.faq__body p:last-child {
+		margin-bottom: 0;
+	}
+
+	.faq__body strong {
+		color: var( --text );
+	}
+
+	.faq__body code {
+		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+		font-size: 0.82em;
+		color: var( --accent );
+	}
+
+	/* Definition list inside an accordion (field reference) */
+
+	.faq dl {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: 12px 16px;
+		margin: 0;
+	}
+
+	.faq dt {
+		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var( --accent );
+		word-break: break-word;
+	}
+
+	.faq dd {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var( --text-dim );
+	}
+
+	.faq dd strong {
+		color: var( --text );
+		font-weight: 600;
+	}
+
+	@media ( max-width: 520px ) {
+
+		.faq dl {
+			grid-template-columns: 1fr;
+			gap: 3px 0;
+		}
+
+		.faq dd {
+			margin-bottom: 10px;
+		}
+
+		.faq dd:last-child {
+			margin-bottom: 0;
+		}
+
+	}
+
 </style>
 
 </head>
 <body>
+
+<a href="#section-rgb-hex" class="skip-link">Zum Hauptinhalt springen</a>
 
 <div class="ct-tool">
 
@@ -707,6 +869,67 @@
 
 	</div><!-- end .ct-actions -->
 
+	<p class="legend-head">Erklärungen</p>
+
+	<details class="faq">
+
+		<summary>Was machen die Tools?</summary>
+
+		<div class="faq__body">
+
+			<p><strong>RGB / RGBA &rarr; HEX</strong> wandelt einen RGB- oder RGBA-Wert in den HEX-Code um &ndash; sechsstellig ohne Transparenz, achtstellig (<code>HEX 8</code>) wenn ein Alpha-Wert dabei ist.</p>
+
+			<p><strong>HEX &rarr; RGB / RGBA</strong> macht das Gleiche rückwärts: HEX rein, RGB- und RGBA-Schreibweise plus nackte Kanalwerte raus.</p>
+
+			<p>Mehrere Werte zeilenweise einf&uuml;gen schaltet den Stapel-Modus frei &ndash; jede Zeile wird einzeln umgerechnet, &bdquo;Alle &hellip; kopieren&ldquo; legt die ganze Liste in die Zwischenablage. Alles rechnet lokal im Browser, nichts wird hochgeladen.</p>
+
+		</div>
+
+	</details>
+
+	<details class="faq">
+
+		<summary>Ausgaben</summary>
+
+		<div class="faq__body">
+
+			<dl>
+
+				<dt>HEX</dt>
+				<dd>Sechsstelliger Code <code>#RRGGBB</code>, ohne Transparenz.</dd>
+
+				<dt>HEX 8</dt>
+				<dd>Achtstellig <code>#RRGGBBAA</code> &ndash; die letzten zwei Stellen sind der Alpha-Kanal.</dd>
+
+				<dt>RGB / RGBA</dt>
+				<dd>CSS-Schreibweise, RGBA nur wenn der Alpha-Wert unter <code>1</code> liegt.</dd>
+
+				<dt>Werte</dt>
+				<dd>Nackte Kanäle <code>212, 165, 90</code> &ndash; praktisch für <code>rgb( var( --x ) / 50% )</code>-Konstruktionen.</dd>
+
+				<dt>Name</dt>
+				<dd>Nächster CSS-Farbname. <code>&asymp;</code> davor heißt gerundete Näherung, ohne das Zeichen ist es ein exakter Treffer. Alpha wird dabei ignoriert.</dd>
+
+			</dl>
+
+		</div>
+
+	</details>
+
+	<details class="faq">
+
+		<summary>Eingabeformate</summary>
+
+		<div class="faq__body">
+
+			<p><strong>RGB-Seite:</strong> akzeptiert <code>rgb( 212, 165, 90 )</code>, <code>rgba( 212 165 90 / 50% )</code>, nackte Werte <code>212, 165, 90</code> oder <code>212 165 90 0.5</code>. Trennung per Komma, Leerzeichen oder Slash ist egal, Kanäle gehen auch als Prozent (<code>100%</code>), Alpha als <code>0&ndash;1</code> oder Prozent.</p>
+
+			<p><strong>HEX-Seite:</strong> akzeptiert <code>#D4A55A</code> und <code>D4A55A</code>, die Kurzform <code>#FA0</code>, sowie mit Alpha <code>#D4A55A80</code> bzw. <code>#FA08</code>. Eine komplette Deklaration wie <code>color: #1a1d23;</code> wird ebenfalls erkannt.</p>
+
+		</div>
+
+	</details>
+
 </div><!-- end .ct-tool -->
 
 <nav class="ct-scroll-nav" aria-label="Sektionsnavigation">
@@ -727,6 +950,8 @@
 
 	// Nearest CSS color name lookup, shared by all tools
 	window.ctColorName = ( function() {
+
+		"use strict";
 
 		const NAMED = {
 			aliceblue: '#f0f8ff', antiquewhite: '#faebd7', aquamarine: '#7fffd4', azure: '#f0ffff',
@@ -824,6 +1049,8 @@
 <script>
 
 	( function() {
+
+		"use strict";
 
 		const input = document.getElementById( 'rh-input' );
 		const swatch = document.getElementById( 'rh-swatch' );
@@ -1165,6 +1392,8 @@
 
 	( function() {
 
+		"use strict";
+
 		const input = document.getElementById( 'hr-input' );
 		const swatch = document.getElementById( 'hr-swatch' );
 		const outRgb = document.getElementById( 'hr-rgb' );
@@ -1459,6 +1688,8 @@
 <script>
 
 	( function() {
+
+		"use strict";
 
 		const navSections = document.querySelectorAll( '.js-nav-section' );
 		const navItems = document.querySelectorAll( '.js-nav-item' );
